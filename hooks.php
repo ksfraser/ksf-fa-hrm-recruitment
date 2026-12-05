@@ -7,10 +7,12 @@ if (file_exists($autoload_path)) { require_once $autoload_path; }
 require_once __DIR__ . '/includes/common.inc';
 require_once __DIR__ . '/includes/events.inc';
 use ksfraser\RelatedTo\DTO\RelatedRecordDto;
-define('SS_ksf_FA_HRM_Recruitment', 162 << 8);
-if (!defined('SA_RECRUITMENT_VIEW')) {
-    define('SA_RECRUITMENT_VIEW', SS_ksf_FA_HRM_Recruitment | 1);
-    define('SA_RECRUITMENT_MANAGE', SS_ksf_FA_HRM_Recruitment | 2);
+if (!defined('SS_KSF_HRM')) {
+    define('SS_KSF_HRM', 117 << 8);
+}
+if (!defined('SA_KSF_HRM_RECRUITMENT_VIEW')) {
+    define('SA_KSF_HRM_RECRUITMENT_VIEW', SS_KSF_HRM | 36);
+    define('SA_KSF_HRM_RECRUITMENT_MANAGE', SS_KSF_HRM | 37);
 }
 /**
  * @BABOK Related: BR-HR-001
@@ -31,9 +33,9 @@ class hooks_ksf_FA_HRM_Recruitment extends hooks {
      * @BABOK Related: BR-HR-001
      */
     function install_access() {
-        $security_sections[SS_ksf_FA_HRM_Recruitment] = _("Recruitment Management");
-        $security_areas['SA_RECRUITMENT_VIEW'] = array(SA_RECRUITMENT_VIEW, _("View recruitment"));
-        $security_areas['SA_RECRUITMENT_MANAGE'] = array(SA_RECRUITMENT_MANAGE, _("Manage recruitment"));
+        $security_sections[SS_KSF_HRM] = _("Recruitment Management");
+        $security_areas['SA_KSF_HRM_RECRUITMENT_VIEW'] = array(SA_KSF_HRM_RECRUITMENT_VIEW, _("View recruitment"));
+        $security_areas['SA_KSF_HRM_RECRUITMENT_MANAGE'] = array(SA_KSF_HRM_RECRUITMENT_MANAGE, _("Manage recruitment"));
         return array($security_areas, $security_sections);
     }
     /**
@@ -52,7 +54,7 @@ class hooks_ksf_FA_HRM_Recruitment extends hooks {
      * @BABOK Related: BR-HR-001
      */
     public function getModuleConstants(&$data, $opts = null) {
-        $data['constants'] = array('SS_ksf_FA_HRM_Recruitment' => SS_ksf_FA_HRM_Recruitment, 'SA_RECRUITMENT_VIEW' => SA_RECRUITMENT_VIEW, 'SA_RECRUITMENT_MANAGE' => SA_RECRUITMENT_MANAGE);
+        $data['constants'] = array('SS_KSF_HRM' => SS_KSF_HRM, 'SA_KSF_HRM_RECRUITMENT_VIEW' => SA_KSF_HRM_RECRUITMENT_VIEW, 'SA_KSF_HRM_RECRUITMENT_MANAGE' => SA_KSF_HRM_RECRUITMENT_MANAGE);
         return true;
     }
     /**
